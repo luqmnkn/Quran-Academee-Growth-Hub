@@ -1,8 +1,5 @@
 {
-  "version": 2,
   "outputDirectory": "public",
-  "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/$1" },
-    { "source": "/(.*)", "destination": "/index.html" }
-  ]
+  "buildCommand": "",
+  "framework": null
 }

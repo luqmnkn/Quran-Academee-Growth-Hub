@@ -135,7 +135,8 @@ function applyCloudMutation(url, body) {
 async function loadState() {
   try {
     const res = await fetch('/api/state');
-    if (!res.ok) throw new Error('no-api');
+    const ct = res.headers.get('content-type') || '';
+    if (!res.ok || !ct.includes('application/json')) throw new Error('no-api');
     STATE = await res.json();
   } catch {
     const res = await fetch('/data-snapshot.json');
