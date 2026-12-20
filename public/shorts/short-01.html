@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quran Academee | Short 01 — Surah Ash-Sharh 94:5-6</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0b2434;
+      color: #f4f8fc;
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 14px 32px;
+      gap: 14px;
+    }
+    .stage-wrap {
+      position: relative;
+      width: min(380px, 92vw);
+      aspect-ratio: 9 / 16;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      background: #f4ecdf;
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      max-width: 420px;
+    }
+    button, a.btn {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: #268dc7; color: #fff; }
+    .btn-primary:hover { background: #1c78ad; }
+    .btn-outline { background: rgba(255,255,255,0.12); color: #fff; }
+    .btn-outline:hover { background: rgba(255,255,255,0.2); }
+    .status { font-size: 12.5px; color: #b7d8ec; text-align: center; min-height: 18px; }
+  </style>
+</head>
+<body>
+  <div class="stage-wrap">
+    <canvas id="c" width="1080" height="1920"></canvas>
+  </div>
+  <div class="controls">
+    <button class="btn-primary" id="playBtn">Play Short with Recitation</button>
+    <button class="btn-outline" id="exportBtn">Record &amp; Download Video (.webm)</button>
+    <a class="btn btn-outline" href="/">Back to Dashboard</a>
+  </div>
+  <div class="status" id="status">Ready — Surah Ash-Sharh 94:5-6 (1080x1920, 9:16 Safe Margins)</div>
+
+  <script>
+    const canvas = document.getElementById('c');
+    const ctx = canvas.getContext('2d');
+    const W = 1080, H = 1920;
+    const statusEl = document.getElementById('status');
+
+    const bgImg = new Image();
+    bgImg.src = '/shorts/short-01-bg.jpg';
+    const logoImg = new Image();
+    logoImg.src = '/shorts/footerLogo.png';
+
+    const DURATION = 11.5; // seconds
+    const motes = Array.from({ length: 18 }, (_, i) => ({
+      x: 560 + (i * 29) % 440,
+      y: 780 + (i * 53) % 620,
+      r: 2.2 + (i % 4) * 1.1,
+      vy: -8 - (i % 5) * 3,
+      vx: -4 + (i % 3) * 3,
+      a: 0.16 + (i % 4) * 0.06
+    }));
+
+    function easeInOut(t) { return t < 0.5 ? 2*t*t : -1+(4-2*t)*t; }
+    function fadeWindow(t, start, end, f = 0.9) {
+      if (t < start || t > end) return 0;
+      if (t < start + f) return easeInOut((t - start) / f);
+      if (t > end - f) return easeInOut((end - t) / f);
+      return 1;
+    }
+
+    function drawFrame(t) {
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#f4ecdf';
+      ctx.fillRect(0, 0, W, H);
+
+      // Slow push-in camera motion (1.00 -> 1.075)
+      if (bgImg.complete && bgImg.naturalWidth) {
+        const progress = Math.min(1, t / DURATION);
+        const scale = 1.0 + 0.075 * easeInOut(progress);
+        const dw = W * scale;
+        const dh = H * scale;
+        const dx = (W - dw) * 0.52;
+        const dy = (H - dh) * 0.55;
+        ctx.drawImage(bgImg, dx, dy, dw, dh);
+      }
+
+      // Gentle golden dawn dust motes near window light
+      for (const m of motes) {
+        const mx = m.x + m.vx * t;
+        const my = m.y + m.vy * t;
+        ctx.beginPath();
+        ctx.arc(mx, my, m.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(232, 185, 108, ${m.a})`;
+        ctx.fill();
+      }
+
+      // Safe zone upper-middle editorial typography (strictly Arabic + short translation + Surah:Ayah)
+      const a1 = fadeWindow(t, 0.3, 5.8, 0.75);
+      const a2 = fadeWindow(t, 5.7, 11.2, 0.75);
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      if (a1 > 0.01) {
+        ctx.save();
+        ctx.globalAlpha = a1;
+        ctx.fillStyle = '#2d241d';
+        ctx.font = '700 74px "Amiri", Georgia, serif';
+        ctx.direction = 'rtl';
+        ctx.fillText('فَإِنَّ مَعَ الْعُسْرِ يُسْرًا', W / 2, 395);
+
+        ctx.direction = 'ltr';
+        ctx.fillStyle = '#4a3d33';
+        ctx.font = '500 38px "Cormorant Garamond", Georgia, serif';
+        ctx.fillText('So surely with hardship comes ease.', W / 2, 495);
+        ctx.restore();
+      }
+
+      if (a2 > 0.01) {
+        ctx.save();
+        ctx.globalAlpha = a2;
+        ctx.fillStyle = '#2d241d';
+        ctx.font = '700 74px "Amiri", Georgia, serif';
+        ctx.direction = 'rtl';
+        ctx.fillText('إِنَّ مَعَ الْعُسْرِ يُسْرًا', W / 2, 395);
+
+        ctx.direction = 'ltr';
+        ctx.fillStyle = '#4a3d33';
+        ctx.font = 'italic 600 39px "Cormorant Garamond", Georgia, serif';
+        ctx.fillText('Surely with hardship comes ease.', W / 2, 495);
+        ctx.restore();
+      }
+
+      // Consistent subtle Surah:Ayah attribution (inside upper safe area)
+      const attrAlpha = fadeWindow(t, 0.4, 11.2, 0.8);
+      if (attrAlpha > 0.01) {
+        ctx.save();
+        ctx.globalAlpha = attrAlpha * 0.78;
+        ctx.fillStyle = '#6e5644';
+        ctx.font = '500 22px "Inter", sans-serif';
+        ctx.fillText('SURAH ASH-SHARH  94:5-6', W / 2, 562);
+        ctx.restore();
+      }
+
+      // Unobtrusive low-contrast academy footer inside 9:16 bottom safe margin (above y=1600)
+      ctx.save();
+      ctx.globalAlpha = 0.82;
+      if (logoImg.complete && logoImg.naturalWidth) {
+        ctx.drawImage(logoImg, W / 2 - 28, 1525, 56, 56);
+      }
+      ctx.fillStyle = '#2d241d';
+      ctx.font = '600 22px "Inter", sans-serif';
+      ctx.fillText('Quran Academee  |  Free Trial', W / 2, 1608);
+      ctx.restore();
+    }
+
+    let rafId = null;
+    let startTs = null;
+    let playing = false;
+
+    function loop(ts) {
+      if (!startTs) startTs = ts;
+      const t = (ts - startTs) / 1000;
+      if (t >= DURATION) {
+        drawFrame(DURATION - 0.01);
+        playing = false;
+        statusEl.textContent = 'Finished — Click Play to replay or Record & Download (.webm)';
+        return;
+      }
+      drawFrame(t);
+      rafId = requestAnimationFrame(loop);
+    }
+
+    async function playWithAudio(record = false) {
+      if (rafId) cancelAnimationFrame(rafId);
+      statusEl.textContent = record ? 'Recording 11.5s 9:16 video with recitation audio...' : 'Playing with authentic Al-Afasy recitation...';
+
+      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const dest = audioCtx.createMediaStreamDestination();
+
+      async function loadBuf(url) {
+        const res = await fetch(url);
+        return audioCtx.decodeAudioData(await res.arrayBuffer());
+      }
+
+      let b1 = null, b2 = null;
+      try {
+        [b1, b2] = await Promise.all([loadBuf('/shorts/094005.mp3'), loadBuf('/shorts/094006.mp3')]);
+      } catch (e) {
+        statusEl.textContent = 'Playing visual (audio unavailable)';
+      }
+
+      let recorder = null;
+      const chunks = [];
+      if (record) {
+        const stream = canvas.captureStream(30);
+        if (b1) dest.stream.getAudioTracks().forEach(tr => stream.addTrack(tr));
+        const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus') ? 'video/webm;codecs=vp9,opus' : 'video/webm';
+        recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4500000 });
+        recorder.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+        recorder.onstop = () => {
+          const blob = new Blob(chunks, { type: 'video/webm' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'quran-academee-short-01-ash-sharh.webm';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          statusEl.textContent = 'Downloaded quran-academee-short-01-ash-sharh.webm (1080x1920 9:16)';
+        };
+        recorder.start();
+      }
+
+      const now = audioCtx.currentTime + 0.4;
+      if (b1) {
+        const s1 = audioCtx.createBufferSource();
+        s1.buffer = b1;
+        s1.connect(audioCtx.destination);
+        s1.connect(dest);
+        s1.start(now);
+      }
+      if (b2) {
+        const s2 = audioCtx.createBufferSource();
+        s2.buffer = b2;
+        s2.connect(audioCtx.destination);
+        s2.connect(dest);
+        s2.start(now + (b1 ? b1.duration + 0.45 : 5.5));
+      }
+
+      playing = true;
+      startTs = null;
+      rafId = requestAnimationFrame(loop);
+
+      if (recorder) {
+        setTimeout(() => {
+          if (recorder.state !== 'inactive') recorder.stop();
+        }, DURATION * 1000 + 250);
+      }
+    }
+
+    document.getElementById('playBtn').addEventListener('click', () => playWithAudio(false));
+    document.getElementById('exportBtn').addEventListener('click', () => playWithAudio(true));
+
+    // Draw crisp initial poster frame once fonts & image load
+    Promise.all([
+      document.fonts.ready,
+      new Promise(r => { bgImg.onload = r; if (bgImg.complete) r(); }),
+      new Promise(r => { logoImg.onload = r; if (logoImg.complete) r(); })
+    ]).then(() => drawFrame(2.0));
+  </script>
+</body>
+</html>
