@@ -1,0 +1,393 @@
+{
+  "today": "2026-12-20",
+  "lanUrls": [
+    "http://192.168.100.60:3456"
+  ],
+  "localUrl": "http://localhost:3456",
+  "stats": {
+    "totalDrafts": 6,
+    "readyToPost": 6,
+    "heldPosts": 0,
+    "publishedPosts": 0,
+    "pendingComments": 0,
+    "answeredComments": 0,
+    "seoTotal": 4,
+    "seoDone": 0,
+    "seoBlocked": 0,
+    "calendarSeeded": 20
+  },
+  "channels": [
+    {
+      "id": "instagram",
+      "name": "Instagram",
+      "allow_list": [],
+      "profile_url": "https://www.instagram.com/quranacademee1/",
+      "post_list_url": "https://www.instagram.com/quranacademee1/",
+      "notifications_url": "https://www.instagram.com/accounts/activity/",
+      "messages_url": "https://www.instagram.com/direct/inbox/",
+      "read_only": "no",
+      "plain_text": "yes",
+      "character_cap": "unknown",
+      "url_cost": "n/a",
+      "first_line_fold": "unknown",
+      "default_time": "18:00"
+    },
+    {
+      "id": "facebook",
+      "name": "Facebook",
+      "allow_list": [],
+      "profile_url": "https://www.facebook.com/quranacademee1/",
+      "post_list_url": "https://www.facebook.com/quranacademee1/",
+      "notifications_url": "https://www.facebook.com/notifications",
+      "messages_url": "https://www.facebook.com/messages/",
+      "read_only": "no",
+      "plain_text": "yes",
+      "character_cap": "unknown",
+      "url_cost": "n/a",
+      "first_line_fold": "unknown",
+      "default_time": "19:00"
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "allow_list": [],
+      "profile_url": "https://www.youtube.com/@quranacademee1",
+      "post_list_url": "https://www.youtube.com/@quranacademee1/videos",
+      "notifications_url": "https://www.youtube.com/",
+      "messages_url": "n/a (not used)",
+      "read_only": "no",
+      "plain_text": "yes",
+      "character_cap": "unknown",
+      "url_cost": "n/a",
+      "first_line_fold": "unknown",
+      "default_time": "20:00"
+    },
+    {
+      "id": "tiktok",
+      "name": "TikTok",
+      "allow_list": [],
+      "profile_url": "https://www.tiktok.com/@quranacademee1",
+      "post_list_url": "https://www.tiktok.com/@quranacademee1",
+      "notifications_url": "https://www.tiktok.com/messages",
+      "messages_url": "https://www.tiktok.com/messages",
+      "read_only": "no",
+      "plain_text": "yes",
+      "character_cap": "unknown",
+      "url_cost": "n/a",
+      "first_line_fold": "unknown",
+      "default_time": "21:00"
+    },
+    {
+      "id": "linkedin",
+      "name": "LinkedIn",
+      "allow_list": [],
+      "profile_url": "https://www.linkedin.com/company/quran-academee/",
+      "post_list_url": "https://www.linkedin.com/company/quran-academee/posts/",
+      "notifications_url": "https://www.linkedin.com/notifications/",
+      "messages_url": "https://www.linkedin.com/messaging/",
+      "read_only": "always",
+      "plain_text": "yes",
+      "character_cap": "unknown",
+      "url_cost": "n/a",
+      "first_line_fold": "unknown",
+      "default_time": "17:00"
+    }
+  ],
+  "posts": [
+    {
+      "id": "YT-SHORT-01",
+      "entry": "P-01",
+      "file": "2026-12-20-youtube.md",
+      "platform": "youtube",
+      "destination": "youtube-quranacademee1",
+      "goes_out": "2026-12-21 20:30",
+      "format": "short",
+      "image": null,
+      "reel_script": "[0-3s TITLE HOOK on-screen: \"How Busy Kids in the UK, US & Canada Actually Memorize Quran\"] [3-14s VOICEOVER: \"Step 1: Short consistent weekday sessions instead of exhausting weekend marathons. Step 2: Live revision of old Surahs before any new lines. Step 3: A patient 1-on-1 teacher who speaks fluent English.\"] [14-24s SCENE: Show Sheikh Jawwad Moosa supervision + 3-Day Free Trial card] [24-30s CTA: \"Book a 3-Day Free Trial at quranacademee.com/free-trial\"]",
+      "framework": "walkthrough",
+      "pillar": "p-2",
+      "source": "https://www.quranacademee.com/free-trial",
+      "characters": 404,
+      "held": false,
+      "status": "approved",
+      "ledgerStatus": "drafted",
+      "permalink": null,
+      "body": "How busy Muslim families in the UK, US, and Canada keep Quran memorization steady around school.\n\nWe focus on live individual classes, daily revision before new lessons, and clear Tajweed guidance under the supervision of Sheikh Jawwad Moosa, Graduate, Islamic University of Madinah.\n\nPrograms starting from $35/month with a 3-Day Free Trial for kids and adults.\n\nhttps://www.quranacademee.com/free-trial"
+    },
+    {
+      "id": "TT-REEL-01",
+      "entry": "P-01",
+      "file": "2026-12-20-tiktok.md",
+      "platform": "tiktok",
+      "destination": "tiktok-quranacademee1",
+      "goes_out": "2026-12-21 20:00",
+      "format": "reel",
+      "image": null,
+      "reel_script": "[0-3s HOOK fast text on screen: \"Why apps and PDFs cannot fix your Tajweed\"] [3-12s VOICEOVER: \"Reading alone never catches subtle Makharij mistakes. You need a live certified teacher listening to every letter and correcting you gently on the spot.\"] [12-20s TEXT OVERLAY: \"Live 1-on-1 Quran & Tajweed | UK, US & Canada hours | Male & Female teachers | From $35/mo\"] [20-25s CTA: \"Book your 3-Day Free Trial -> link in bio (quranacademee.com/free-trial)\"]",
+      "framework": "contrarian-note",
+      "pillar": "p-1",
+      "source": "https://www.quranacademee.com/free-trial",
+      "characters": 347,
+      "held": false,
+      "status": "approved",
+      "ledgerStatus": "drafted",
+      "permalink": null,
+      "body": "Apps and PDFs are helpful for reading, yet they never catch live Makharij mistakes.\n\nWe pair kids and adults in the UK, US, and Canada with certified Male and Female Quran teachers for live individual Tajweed, Hifz, and Arabic classes.\n\nStart with a 3-Day Free Trial and see the difference in one session.\n\nhttps://www.quranacademee.com/free-trial"
+    },
+    {
+      "id": "IG-POSTER-01",
+      "entry": "P-01",
+      "file": "2026-12-20-instagram.md",
+      "platform": "instagram",
+      "destination": "instagram-quranacademee1",
+      "goes_out": "2026-12-21 18:00",
+      "format": "poster",
+      "image": "artwork/2026-12-21-instagram-poster.svg",
+      "reel_script": null,
+      "framework": "receipt",
+      "pillar": "p-1",
+      "source": "https://www.quranacademee.com/free-trial",
+      "characters": 541,
+      "held": false,
+      "status": "approved",
+      "ledgerStatus": "drafted",
+      "permalink": null,
+      "body": "Muslim parents in the UK, US, and Canada often tell us the same worry about online Quran classes.\n\nChildren read fast, while nobody slows down to correct Makharij and Tajweed live.\n\nAt Quran Academee, every class sits under the supervision of Sheikh Jawwad Moosa, Graduate, Islamic University of Madinah.\n\nWe teach live individual classes from Alqaida to Tajweed, Hifz, and Islamic Essentials, with certified Male and Female Quran teachers.\n\nPrograms starting from $35/month with a 3-Day Free Trial.\n\nhttps://www.quranacademee.com/free-trial"
+    },
+    {
+      "id": "IG-REEL-01",
+      "entry": "P-02",
+      "file": "2026-12-20-instagram.md",
+      "platform": "instagram",
+      "destination": "instagram-quranacademee1",
+      "goes_out": "2026-12-21 21:00",
+      "format": "reel",
+      "image": null,
+      "reel_script": "[0-3s HOOK on-screen: \"Looking for a Female Quran Teacher in the UK, US or Canada?\"] [3-10s SCENE: Calm home desk with open Mushaf, warm voiceover: \"Many sisters and mothers put off learning Tajweed because they cannot find a patient, certified female teacher who fits Western family hours.\"] [10-22s SCENE: Show 3 clean text overlays: \"1. Live 1-on-1 with Certified Ustadhah\" -> \"2. Supervised by Sheikh Jawwad Moosa (Madinah Univ.)\" -> \"3. Flexible UK, US & Canada timing\"] [22-30s CTA on-screen: \"Start Your 3-Day Free Trial -> quranacademee.com/free-trial\"]",
+      "framework": "walkthrough",
+      "pillar": "p-3",
+      "source": "https://www.quranacademee.com/female-quran-teacher-online",
+      "characters": 444,
+      "held": false,
+      "status": "approved",
+      "ledgerStatus": "drafted",
+      "permalink": null,
+      "body": "Sisters and mothers across the UK, US, and Canada deserve a calm space to improve their Tajweed and recitation.\n\nWe keep certified female Quran teachers available for sisters and children who prefer learning with an ustadhah from home.\n\nEvery teacher passes our 5-stage qualification process under the supervision of Sheikh Jawwad Moosa.\n\nTry your 3-Day Free Trial class before choosing a monthly plan.\n\nhttps://www.quranacademee.com/free-trial"
+    },
+    {
+      "id": "FB-POSTER-01",
+      "entry": "P-01",
+      "file": "2026-12-20-facebook.md",
+      "platform": "facebook",
+      "destination": "facebook-quranacademee1",
+      "goes_out": "2026-12-21 19:00",
+      "format": "poster",
+      "image": "artwork/2026-12-21-facebook-poster.svg",
+      "reel_script": null,
+      "framework": "contrarian-note",
+      "pillar": "p-2",
+      "source": "https://www.quranacademee.com/free-trial",
+      "characters": 605,
+      "held": false,
+      "status": "approved",
+      "ledgerStatus": "drafted",
+      "permalink": null,
+      "body": "Most online Hifz classes rush new pages and leave revision as an afterthought.\n\nWe built our live Hifz and Hifz Revision Partner classes around the opposite order for families in the UK, US, and Canada.\n\nIn every session, a certified teacher listens to revision first, fixes Tajweed slips live, and keeps old Surahs firm before adding more.\n\nEvery course is under the supervision of Sheikh Jawwad Moosa, Graduate, Islamic University of Madinah.\n\nFamilies get 15% OFF when enrolling 2 or more children, with Programs starting from $35/month and a 3-Day Free Trial.\n\nhttps://www.quranacademee.com/free-trial"
+    },
+    {
+      "id": "FB-REEL-01",
+      "entry": "P-02",
+      "file": "2026-12-20-facebook.md",
+      "platform": "facebook",
+      "destination": "facebook-quranacademee1",
+      "goes_out": "2026-12-21 21:30",
+      "format": "reel",
+      "image": null,
+      "reel_script": "[0-3s HOOK on-screen: \"3 things UK, US & Canada parents check before booking an online Quran teacher\"] [3-12s VOICEOVER + text cards: \"First, can the teacher explain Tajweed clearly in fluent English? Second, is there real scholarly supervision? Third, will your child stay engaged in a live 1-on-1 class?\"] [12-23s SCENE: Quran Academee 5-stage vetting card + Sheikh Jawwad Moosa supervision badge] [23-30s CTA: \"Test a live class first with our 3-Day Free Trial at quranacademee.com/free-trial\"]",
+      "framework": "teardown",
+      "pillar": "p-1",
+      "source": "https://www.quranacademee.com/teachers",
+      "characters": 461,
+      "held": false,
+      "status": "approved",
+      "ledgerStatus": "drafted",
+      "permalink": null,
+      "body": "Choosing an online Quran teacher for your child should never feel like guesswork.\n\nEvery teacher at Quran Academee passes our 5-stage qualification process covering degree verification, Tajweed audition, English fluency, child pedagogy, and continuous audits.\n\nWe offer live individual classes built around UK, US, and Canada family schedules.\n\nSee our teaching style yourself with a 3-Day Free Trial before committing.\n\nhttps://www.quranacademee.com/free-trial"
+    }
+  ],
+  "comments": [],
+  "seo": {
+    "board": {
+      "version": 1,
+      "generated_on": "2026-12-18",
+      "cards": [
+        {
+          "id": "C-001",
+          "title": "Establish local Next.js repository publish route and post registry for quranacademee-com",
+          "type": "research",
+          "done_kind": "local-artifact",
+          "property": "quranacademee-com",
+          "slug": null,
+          "owner": "seo-draft-run",
+          "depends_on": [],
+          "needs": [
+            "strategy/properties.md"
+          ],
+          "due": null,
+          "not_before": null,
+          "definition_of_done": "strategy/properties.md carries a verified publish_route, repository path, branch, and post_registry for quranacademee-com",
+          "artifact": "strategy/properties.md",
+          "status": "todo",
+          "blocker": "",
+          "done": false,
+          "done_on": null,
+          "next": false,
+          "evidence": [
+            "https://www.quranacademee.com/robots.txt"
+          ],
+          "worked": [],
+          "notes": [
+            "2026-12-20 (member-directed operator session): Local Next.js repository path verified at C:\\\\AgentOps\\\\quran-academee (outside OneDrive) and updated in strategy/properties.md. Unblocked path wait; remaining work is adding app/blog/[slug] and post_registry in app/sitemap.ts if blog publishing is needed."
+          ]
+        },
+        {
+          "id": "C-002",
+          "title": "Enable the eight scheduled SEO/AEO jobs from schedule-commands.txt",
+          "type": "verify",
+          "done_kind": "member-action",
+          "property": "quranacademee-com",
+          "slug": null,
+          "owner": "member",
+          "depends_on": [],
+          "needs": [
+            "SCHEDULE.md",
+            "schedule-commands.txt"
+          ],
+          "due": null,
+          "not_before": null,
+          "definition_of_done": "member registers or enables the eight scheduled jobs listed in schedule-commands.txt",
+          "artifact": "schedule-commands.txt",
+          "status": "todo",
+          "blocker": "",
+          "done": false,
+          "done_on": null,
+          "next": false,
+          "evidence": [
+            "schedule-commands.txt"
+          ],
+          "worked": [],
+          "notes": []
+        },
+        {
+          "id": "C-003",
+          "title": "Draft Best Age to Start Online Quran Classes for Kids on quranacademee-com",
+          "type": "new-post",
+          "done_kind": "local-artifact",
+          "property": "quranacademee-com",
+          "slug": "best-age-to-start-online-quran-classes",
+          "keyword": "best age to start online quran classes",
+          "owner": "seo-draft-run",
+          "depends_on": [],
+          "needs": [
+            "standards/PUBLISH-STANDARD.md",
+            "strategy/properties.md",
+            "strategy/voice.md",
+            "calendar/CALENDAR.md"
+          ],
+          "due": "2026-12-18",
+          "not_before": null,
+          "definition_of_done": "a published line in content/published.jsonl carrying slug best-age-to-start-online-quran-classes and property quranacademee-com",
+          "artifact": "drafts/best-age-to-start-online-quran-classes/",
+          "status": "drafted",
+          "blocker": "",
+          "done": false,
+          "done_on": null,
+          "next": true,
+          "evidence": [
+            "calendar/CALENDAR.md"
+          ],
+          "worked": [
+            {
+              "date": "2026-12-18",
+              "by": "seo-draft-run",
+              "outcome": "drafted complete folder with 3 verified authority links, 4 internal links, 21264-char WebP hero, copy-check and voice-check passed"
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "C-004",
+          "title": "Prioritize UK, US & Canada student-enrollment commercial pages and add 3-Day Free Trial CTAs on Surah/PDF download pages",
+          "type": "conversion-seo",
+          "done_kind": "local-artifact",
+          "property": "quranacademee-com",
+          "slug": null,
+          "keyword": "online quran classes uk usa canada",
+          "owner": "seo-draft-run",
+          "depends_on": [],
+          "needs": [
+            "strategy/properties.md"
+          ],
+          "due": "2026-12-24",
+          "not_before": null,
+          "definition_of_done": "Commercial UK/US/Canada landing pages prioritized in topic map and calendar, and Surah/PDF download pages carry a clear 3-Day Free Trial CTA linking to /free-trial",
+          "artifact": "strategy/properties.md",
+          "status": "todo",
+          "blocker": "",
+          "done": false,
+          "done_on": null,
+          "next": true,
+          "evidence": [
+            "strategy/properties.md"
+          ],
+          "worked": [],
+          "notes": [
+            "2026-12-20 (member-directed operator session): Member goal is student enrollment in UK, US, and Canada, not free Surah download traffic."
+          ]
+        }
+      ]
+    },
+    "brief": "# 2026-12-18\n\n## Today\n- C-003 (next, `seo-draft-run`) | Draft Best Age to Start Online Quran Classes for Kids on `quranacademee-com` | `drafts/best-age-to-start-online-quran-classes/`\n- C-002 (`member`) | Enable the eight scheduled SEO/AEO jobs from `schedule-commands.txt` | `schedule-commands.txt`\n\n## Waiting on you\n- `quranacademee-com` is below its runway threshold (`calendar/CALENDAR.md`, 10 entries not yet published; `seo-calendar-refill` tops it up on Wednesdays).\n- C-002 (`member-action`): Enable or register the eight scheduled jobs in `schedule-commands.txt`.\n- Assumption (`seo-calendar-refill`): `tracking/rank-latest.md` shows rank review has not run yet; first refill used `strategy/topic-map.md` and live search demand alone.\n- Assumption (`seo-calendar-refill`): Appended 10 defended entries (`calendar/CALENDAR.md`) rather than padding unverified queries.\n\n## Blocked\n- C-001 (`seo-draft-run`), open since 2026-12-18: waiting for member to share local Next.js repository folder path for `quranacademee-com`.\n\nGuided version, updates and premium employees: [club.reinventing.ai](https://club.reinventing.ai/?utm_source=github&utm_medium=kit&utm_campaign=seo-employee)\n"
+  },
+  "socBrief": "",
+  "runlog": [
+    {
+      "routine": "soc-intake-and-voice",
+      "period": "2026-12",
+      "start": "2026-12-20T13:26:56+05:00",
+      "end": "2026-12-20T14:11:00+05:00",
+      "status": "ok",
+      "outputs": [
+        "voice/voice.md (6 samples)",
+        "voice/proof-inventory.md (12 member claims)",
+        "plan/audience.md (1 file)",
+        "plan/pillars.md (3 pillars)",
+        "plan/sources.md (5 kinds)",
+        "plan/channels.md (5 platforms)",
+        "scorecard/manual.md (1 file)",
+        "calendar/inbox.jsonl (+20 slots)",
+        "schedule-commands.txt (7 commands)"
+      ],
+      "blockers": [
+        "linkedin asked for a sign in, nothing entered",
+        "instagram, facebook, and tiktok are logged out in browser for private notifications and messages"
+      ],
+      "notes": "first run, window guard not applicable"
+    },
+    {
+      "routine": "soc-draft-queue",
+      "period": "2026-12-20",
+      "start": "2026-12-20T14:00:00+05:00",
+      "end": "2026-12-20T14:03:00+05:00",
+      "status": "ok",
+      "outputs": [
+        "queue/2026-12-20-instagram.md (2 drafts)",
+        "queue/2026-12-20-facebook.md (1 draft)",
+        "posts/posts.jsonl (+3 drafted)",
+        "material/material.jsonl (+3 drafted)"
+      ],
+      "blockers": [],
+      "notes": "supervised intake test run by hand; frameworks receipt, contrarian-note, question; all 3 passed copy-check and voice-check; pillar cursor p-1"
+    }
+  ]
+}

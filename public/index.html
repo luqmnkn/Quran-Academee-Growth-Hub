@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Quran Academee | Growth Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">QA</div>
+        <div>
+          <div class="brand-title">Quran Academee</div>
+          <div class="brand-sub">Social + SEO Growth Hub</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="desktopNav">
+        <button class="nav-btn active" data-tab="brief">
+          <span class="nav-icon">◎</span><span>Daily Brief</span>
+        </button>
+        <button class="nav-btn" data-tab="posts">
+          <span class="nav-icon">✎</span><span>Posts Queue</span>
+          <span class="nav-badge" id="badgePosts">0</span>
+        </button>
+        <button class="nav-btn" data-tab="comments">
+          <span class="nav-icon">💬</span><span>Comments</span>
+          <span class="nav-badge" id="badgeComments">0</span>
+        </button>
+        <button class="nav-btn" data-tab="accounts">
+          <span class="nav-icon">⬡</span><span>5 Accounts</span>
+        </button>
+        <button class="nav-btn" data-tab="seo">
+          <span class="nav-icon">▲</span><span>SEO Tasks</span>
+          <span class="nav-badge" id="badgeSeo">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="wifi-box" id="wifiBox">
+          <div class="wifi-label">Mobile URL (Same Wi-Fi)</div>
+          <div class="wifi-url" id="mobileUrlText">Loading...</div>
+        </div>
+        <button class="btn btn-outline btn-full" id="refreshBtn">Refresh Live Data</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">Daily Brief</h1>
+          <p class="subtitle" id="pageSub">1-Week Organic Growth Sprint</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-primary" id="newPostBtn">+ New Post</button>
+        </div>
+      </header>
+
+      <section class="tab-panel active" id="tab-brief">
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="sprint-card">
+          <div class="sprint-head">
+            <div>
+              <h2>1-Week Growth Sprint Tracker</h2>
+              <p class="muted">Track daily publishing, replies, and SEO execution in one view.</p>
+            </div>
+            <span class="pill pill-emerald" id="sprintPct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="sprintBar" style="width:0%"></div>
+          </div>
+          <div class="sprint-meta" id="sprintMeta"></div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head">
+              <h3>Simple Action Brief</h3>
+              <span class="pill pill-gold" id="todayDatePill">Today</span>
+            </div>
+            <ul class="brief-list" id="simpleBriefList"></ul>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Recent Background Runs</h3>
+              <span class="muted small">runlog.jsonl</span>
+            </div>
+            <div class="run-list" id="runList"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-posts">
+        <div class="filter-bar">
+          <div class="chip-group" id="platformFilters">
+            <button class="chip active" data-plat="all">All</button>
+            <button class="chip" data-plat="instagram">Instagram</button>
+            <button class="chip" data-plat="facebook">Facebook</button>
+            <button class="chip" data-plat="youtube">YouTube</button>
+            <button class="chip" data-plat="tiktok">TikTok</button>
+            <button class="chip" data-plat="linkedin">LinkedIn</button>
+          </div>
+          <div class="chip-group" id="statusFilters">
+            <button class="chip active" data-st="all">All Status</button>
+            <button class="chip" data-st="approved">Ready</button>
+            <button class="chip" data-st="held">Held</button>
+            <button class="chip" data-st="published">Posted</button>
+          </div>
+        </div>
+        <div class="post-list" id="postList"></div>
+      </section>
+
+      <section class="tab-panel" id="tab-comments">
+        <div class="section-bar">
+          <p class="muted">Review incoming comments, edit replies, copy in 1 tap, and mark answered.</p>
+          <button class="btn btn-primary" id="addCommentBtn">+ Log Comment</button>
+        </div>
+        <div class="comment-list" id="commentList"></div>
+      </section>
+
+      <section class="tab-panel" id="tab-accounts">
+        <div class="section-bar">
+          <p class="muted">All 5 Quran Academee social accounts from plan/channels.md. LinkedIn stays read-only for safety.</p>
+        </div>
+        <div class="account-grid" id="accountGrid"></div>
+      </section>
+
+      <section class="tab-panel" id="tab-seo">
+        <div class="card seo-brief-card" id="seoBriefCard">
+          <div class="card-head">
+            <h3>SEO Morning Brief</h3>
+            <span class="pill pill-emerald">seo-employee</span>
+          </div>
+          <pre class="brief-pre" id="seoBriefText"></pre>
+        </div>
+        <div class="seo-list" id="seoList"></div>
+      </section>
+    </main>
+
+    <nav class="mobile-nav" id="mobileNav">
+      <button class="mnav-btn active" data-tab="brief"><span>◎</span><small>Brief</small></button>
+      <button class="mnav-btn" data-tab="posts"><span>✎</span><small>Posts</small></button>
+      <button class="mnav-btn" data-tab="comments"><span>💬</span><small>Replies</small></button>
+      <button class="mnav-btn" data-tab="accounts"><span>⬡</span><small>Accounts</small></button>
+      <button class="mnav-btn" data-tab="seo"><span>▲</span><small>SEO</small></button>
+    </nav>
+  </div>
+
+  <!-- Modal: New Post -->
+  <div class="modal-backdrop" id="newPostModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Create New Post Draft</h3>
+        <button class="icon-close" data-close="newPostModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <label class="field">
+          <span>Platform</span>
+          <select id="npPlatform">
+            <option value="instagram">Instagram</option>
+            <option value="facebook">Facebook</option>
+            <option value="youtube">YouTube</option>
+            <option value="tiktok">TikTok</option>
+            <option value="linkedin">LinkedIn (Manual)</option>
+          </select>
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>Pillar</span>
+            <select id="npPillar">
+              <option value="p-1">p-1: Tajweed & Recitation</option>
+              <option value="p-2">p-2: Hifz & Revision</option>
+              <option value="p-3">p-3: Living by the Quran</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Schedule Time</span>
+            <input type="text" id="npTime" placeholder="2026-12-21 18:00" />
+          </label>
+        </div>
+        <label class="field">
+          <span>Post Text (Plain text, blank line between lines)</span>
+          <textarea id="npBody" rows="6" placeholder="Write your post..."></textarea>
+        </label>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" data-close="newPostModal">Cancel</button>
+        <button class="btn btn-primary" id="saveNewPostBtn">Save to Queue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Mark Published -->
+  <div class="modal-backdrop" id="publishModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Mark Post as Published</h3>
+        <button class="icon-close" data-close="publishModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted small">Paste the live post link (optional) so the engagement sweep can track views and comments.</p>
+        <label class="field">
+          <span>Live Post Permalink (Optional)</span>
+          <input type="url" id="pubPermalink" placeholder="https://www.instagram.com/..." />
+        </label>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" data-close="publishModal">Cancel</button>
+        <button class="btn btn-primary" id="confirmPublishBtn">Confirm Published</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Log Comment -->
+  <div class="modal-backdrop" id="commentModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Log Incoming Comment</h3>
+        <button class="icon-close" data-close="commentModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="field-row">
+          <label class="field">
+            <span>Platform</span>
+            <select id="cmPlatform">
+              <option value="instagram">Instagram</option>
+              <option value="facebook">Facebook</option>
+              <option value="youtube">YouTube</option>
+              <option value="tiktok">TikTok</option>
+              <option value="linkedin">LinkedIn</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Author Name</span>
+            <input type="text" id="cmAuthor" placeholder="Parent / Follower" />
+          </label>
+        </div>
+        <label class="field">
+          <span>Comment Text</span>
+          <textarea id="cmText" rows="3" placeholder="What did they ask or say?"></textarea>
+        </label>
+        <label class="field">
+          <span>Draft Reply</span>
+          <textarea id="cmReply" rows="3" placeholder="Your warm reply..."></textarea>
+        </label>
+        <label class="field">
+          <span>Post Link (Optional)</span>
+          <input type="url" id="cmLink" placeholder="https://..." />
+        </label>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" data-close="commentModal">Cancel</button>
+        <button class="btn btn-primary" id="saveCommentBtn">Save Comment</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
