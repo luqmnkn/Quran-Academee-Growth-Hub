@@ -288,7 +288,7 @@ function renderPosts() {
     const posterBlock = artFile
       ? `<div class="poster-preview-wrap">
            <img class="poster-preview" src="/artwork/${escapeHtml(artFile)}" alt="${escapeHtml(p.platform)} poster" />
-           <button class="btn btn-outline" onclick="downloadPosterPng('/artwork/${escapeHtml(artFile)}','${escapeHtml(artFile.replace(/\.svg$/i, '.png'))}')">Download Poster PNG (1080x1350)</button>
+           <button class="btn btn-outline" onclick="downloadPosterPng('/artwork/${escapeHtml(artFile)}','${escapeHtml(artFile.replace(/\.svg$/i, '.png'))}')">Download Poster PNG</button>
          </div>`
       : '';
     const scriptBlock = p.reel_script
@@ -353,18 +353,20 @@ window.downloadPosterPng = (svgUrl, filename) => {
   const img = new Image();
   img.crossOrigin = 'anonymous';
   img.onload = () => {
+    const w = img.naturalWidth || 1080;
+    const h = img.naturalHeight || 1080;
     const canvas = document.createElement('canvas');
-    canvas.width = 1080;
-    canvas.height = 1350;
+    canvas.width = w;
+    canvas.height = h;
     const ctx = canvas.getContext('2d');
-    ctx.drawImage(img, 0, 0, 1080, 1350);
+    ctx.drawImage(img, 0, 0, w, h);
     const a = document.createElement('a');
     a.href = canvas.toDataURL('image/png');
     a.download = filename;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    showToast('Poster PNG downloaded (1080x1350)');
+    showToast(`Poster PNG downloaded (${w}x${h})`);
   };
   img.onerror = () => showToast('Failed to render PNG');
   img.src = svgUrl;
