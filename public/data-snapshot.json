@@ -1,7 +1,7 @@
 {
   "today": "2026-12-29",
-  "generated_at": "2026-12-29T17:24:34.795Z",
-  "snapshot_synced_at": "2026-12-29T17:24:34.700Z",
+  "generated_at": "2026-12-29T17:48:35.888Z",
+  "snapshot_synced_at": "2026-12-29T17:48:35.805Z",
   "approvals_updated_at": "2026-12-29T14:39:09.736Z",
   "lanUrls": [
     "http://192.168.100.60:3456"
@@ -12,9 +12,14 @@
     "releasesRows": [
       "| Instagram, Facebook, TikTok, YouTube (via Metricool) | publish | 2026-12-29 | Only queued posts that pass copy-check and voice-check; LinkedIn stays held |"
     ],
-    "allowListedDestinations": [],
-    "autoPublishEnabled": false,
-    "summary": "Draft-only staging active: publish_allow_list in plan/channels.md is empty. Approving here marks owner permission and clears the hold box without auto-publishing."
+    "allowListedDestinations": [
+      "instagram-quranacademee1",
+      "facebook-quranacademee1",
+      "youtube-quranacademee1",
+      "tiktok-quranacademee1"
+    ],
+    "autoPublishEnabled": true,
+    "summary": "Allow list has 4 destination(s). Only owner-approved and unheld posts can be queued when a publish routine runs."
   },
   "stats": {
     "totalDrafts": 35,
@@ -35,7 +40,9 @@
     {
       "id": "instagram",
       "name": "Instagram",
-      "allow_list": [],
+      "allow_list": [
+        "instagram-quranacademee1"
+      ],
       "profile_url": "https://www.instagram.com/quranacademee1/",
       "post_list_url": "https://www.instagram.com/quranacademee1/",
       "notifications_url": "https://www.instagram.com/accounts/activity/",
@@ -50,7 +57,9 @@
     {
       "id": "facebook",
       "name": "Facebook",
-      "allow_list": [],
+      "allow_list": [
+        "facebook-quranacademee1"
+      ],
       "profile_url": "https://www.facebook.com/quranacademee1/",
       "post_list_url": "https://www.facebook.com/quranacademee1/",
       "notifications_url": "https://www.facebook.com/notifications",
@@ -65,7 +74,9 @@
     {
       "id": "youtube",
       "name": "YouTube",
-      "allow_list": [],
+      "allow_list": [
+        "youtube-quranacademee1"
+      ],
       "profile_url": "https://www.youtube.com/@quranacademee1",
       "post_list_url": "https://www.youtube.com/@quranacademee1/videos",
       "notifications_url": "https://www.youtube.com/",
@@ -80,7 +91,9 @@
     {
       "id": "tiktok",
       "name": "TikTok",
-      "allow_list": [],
+      "allow_list": [
+        "tiktok-quranacademee1"
+      ],
       "profile_url": "https://www.tiktok.com/@quranacademee1",
       "post_list_url": "https://www.tiktok.com/@quranacademee1",
       "notifications_url": "https://www.tiktok.com/messages",
@@ -2020,5 +2033,5 @@
       "notes": "supervised intake test run by hand; frameworks receipt, contrarian-note, question; all 3 passed copy-check and voice-check; pillar cursor p-1"
     }
   ],
-  "synced_at": "2026-12-29T17:24:34.700Z"
+  "synced_at": "2026-12-29T17:48:35.805Z"
 }
