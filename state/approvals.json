@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-29T18:21:40.060Z",
+  "updated_at": "2026-12-29T18:21:44.895Z",
   "decisions": {
     "S-039": {
       "status": "approved",
@@ -12,7 +12,7 @@
     "IG-POSTER-01": {
       "status": "approved",
       "note": "",
-      "decided_at": "2026-12-29T18:21:27.322Z",
+      "decided_at": "2026-12-29T18:21:44.895Z",
       "decided_by": "owner-mobile-vercel",
       "file": "2026-12-20-instagram.md"
     },
