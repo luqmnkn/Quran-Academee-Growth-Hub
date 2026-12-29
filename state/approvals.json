@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "updated_at": "2026-12-29T18:21:35.044Z",
+  "updated_at": "2026-12-29T18:21:40.060Z",
   "decisions": {
     "S-039": {
       "status": "approved",
       "note": "",
-      "decided_at": "2026-12-29T18:05:27.752Z",
+      "decided_at": "2026-12-29T18:21:40.060Z",
       "decided_by": "owner-mobile-vercel",
       "file": "2026-12-29-instagram.md"
     },
