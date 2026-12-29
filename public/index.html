@@ -6,7 +6,7 @@
   <title>Quran Academee | Growth Hub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
@@ -42,33 +42,45 @@
       </nav>
 
       <div class="sidebar-footer">
+        <div class="wifi-box" id="syncBox">
+          <div class="wifi-label">Hub Mode &amp; Snapshot</div>
+          <div class="sync-mode-line" id="sidebarModeText">Checking...</div>
+          <div class="muted small" id="sidebarSyncTime">Not synced yet</div>
+        </div>
         <div class="wifi-box" id="wifiBox">
           <div class="wifi-label">Mobile URL (Same Wi-Fi)</div>
           <div class="wifi-url" id="mobileUrlText">Loading...</div>
         </div>
+        <button class="btn btn-primary btn-full" id="syncBtn">Sync Public Snapshot</button>
         <button class="btn btn-outline btn-full" id="refreshBtn">Refresh Live Data</button>
       </div>
     </aside>
 
     <main class="main">
       <header class="topbar">
-        <div>
+        <div class="topbar-title-wrap">
           <h1 id="pageTitle">Daily Brief</h1>
-          <p class="subtitle" id="pageSub">1-Week Organic Growth Sprint</p>
+          <p class="subtitle" id="pageSub">Review drafts, inspect posters, and approve before anything goes out</p>
         </div>
         <div class="topbar-actions">
+          <span class="pill pill-neutral" id="modePill">Connecting...</span>
+          <button class="btn btn-outline mobile-only-sync" id="topSyncBtn" title="Sync snapshot to public/">Sync</button>
           <button class="btn btn-primary" id="newPostBtn">+ New Post</button>
         </div>
       </header>
 
       <section class="tab-panel active" id="tab-brief">
+        <div class="guardrail-banner" id="guardrailBanner"></div>
+
         <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="card spotlight-card" id="spotlightSection"></div>
 
         <div class="sprint-card">
           <div class="sprint-head">
             <div>
               <h2>1-Week Growth Sprint Tracker</h2>
-              <p class="muted">Track daily publishing, replies, and SEO execution in one view.</p>
+              <p class="muted small">Track owner approvals, publishing, replies, and SEO execution in one view.</p>
             </div>
             <span class="pill pill-emerald" id="sprintPct">0%</span>
           </div>
@@ -98,22 +110,26 @@
       </section>
 
       <section class="tab-panel" id="tab-posts">
-        <div class="filter-bar">
-          <div class="chip-group" id="platformFilters">
-            <button class="chip active" data-plat="all">All</button>
-            <button class="chip" data-plat="instagram">Instagram</button>
-            <button class="chip" data-plat="facebook">Facebook</button>
-            <button class="chip" data-plat="youtube">YouTube</button>
-            <button class="chip" data-plat="tiktok">TikTok</button>
-            <button class="chip" data-plat="linkedin">LinkedIn</button>
+        <div class="guardrail-banner" id="queueGuardrailBanner"></div>
+
+        <div class="filter-panel">
+          <div class="filter-row">
+            <div class="chip-group" id="statusFilters"></div>
+            <div class="search-wrap">
+              <input type="search" id="postSearchInput" class="search-input" placeholder="Search ID (e.g. S-039), caption, or topic..." />
+            </div>
           </div>
-          <div class="chip-group" id="statusFilters">
-            <button class="chip active" data-st="all">All Status</button>
-            <button class="chip" data-st="approved">Ready</button>
-            <button class="chip" data-st="held">Held</button>
-            <button class="chip" data-st="published">Posted</button>
+          <div class="filter-row">
+            <div class="chip-group" id="platformFilters"></div>
+            <div class="chip-group" id="formatFilters">
+              <button class="chip active" data-fmt="all">All Formats</button>
+              <button class="chip" data-fmt="poster">Posters</button>
+              <button class="chip" data-fmt="video">Reels / Shorts</button>
+              <button class="chip" data-fmt="brief">Carousel Briefs</button>
+            </div>
           </div>
         </div>
+
         <div class="post-list" id="postList"></div>
       </section>
 
@@ -146,7 +162,7 @@
 
     <nav class="mobile-nav" id="mobileNav">
       <button class="mnav-btn active" data-tab="brief"><span>◎</span><small>Brief</small></button>
-      <button class="mnav-btn" data-tab="posts"><span>✎</span><small>Posts</small></button>
+      <button class="mnav-btn" data-tab="posts"><span>✎</span><small>Queue</small><span class="mnav-badge" id="mbadgePosts">0</span></button>
       <button class="mnav-btn" data-tab="comments"><span>💬</span><small>Replies</small></button>
       <button class="mnav-btn" data-tab="accounts"><span>⬡</span><small>Accounts</small></button>
       <button class="mnav-btn" data-tab="seo"><span>▲</span><small>SEO</small></button>
@@ -175,19 +191,23 @@
           <label class="field">
             <span>Pillar</span>
             <select id="npPillar">
-              <option value="p-1">p-1: Tajweed & Recitation</option>
-              <option value="p-2">p-2: Hifz & Revision</option>
+              <option value="p-1">p-1: Tajweed &amp; Recitation</option>
+              <option value="p-2">p-2: Hifz &amp; Revision</option>
               <option value="p-3">p-3: Living by the Quran</option>
             </select>
           </label>
           <label class="field">
             <span>Schedule Time</span>
-            <input type="text" id="npTime" placeholder="2026-12-21 18:00" />
+            <input type="text" id="npTime" placeholder="2026-12-30 18:00" />
           </label>
         </div>
         <label class="field">
           <span>Post Text (Plain text, blank line between lines)</span>
           <textarea id="npBody" rows="6" placeholder="Write your post..."></textarea>
+        </label>
+        <label class="checkbox-field">
+          <input type="checkbox" id="npApproveNow" />
+          <span>Mark as Owner-Approved immediately (otherwise saves as Pending Review)</span>
         </label>
       </div>
       <div class="modal-foot">
@@ -258,6 +278,23 @@
       <div class="modal-foot">
         <button class="btn btn-ghost" data-close="commentModal">Cancel</button>
         <button class="btn btn-primary" id="saveCommentBtn">Save Comment</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Poster Lightbox -->
+  <div class="modal-backdrop" id="posterModal">
+    <div class="modal modal-wide">
+      <div class="modal-head">
+        <h3 id="posterModalTitle">Poster Preview</h3>
+        <button class="icon-close" data-close="posterModal">&times;</button>
+      </div>
+      <div class="modal-body poster-modal-body">
+        <img id="posterModalImg" class="poster-modal-img" src="" alt="Full poster preview" />
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" data-close="posterModal">Close</button>
+        <button class="btn btn-primary" id="posterModalDownloadBtn">Download PNG</button>
       </div>
     </div>
   </div>
