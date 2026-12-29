@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "start": "node local-server.mjs",
-    "sync": "node sync-snapshot.mjs"
+    "sync": "node sync-snapshot.mjs",
+    "sync-approvals": "node scripts/sync-approvals.mjs"
   }
 }

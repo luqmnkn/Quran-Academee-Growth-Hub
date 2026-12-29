@@ -33,7 +33,7 @@
           <span class="nav-badge" id="badgeComments">0</span>
         </button>
         <button class="nav-btn" data-tab="accounts">
-          <span class="nav-icon">⬡</span><span>5 Accounts</span>
+          <span class="nav-icon">⬡</span><span>Connections</span>
         </button>
         <button class="nav-btn" data-tab="seo">
           <span class="nav-icon">▲</span><span>SEO Tasks</span>
@@ -143,8 +143,10 @@
 
       <section class="tab-panel" id="tab-accounts">
         <div class="section-bar">
-          <p class="muted">All 5 Quran Academee social accounts from plan/channels.md. LinkedIn stays read-only for safety.</p>
+          <p class="muted">Attach your GitHub cloud approvals and social media connectors via Vercel Environment Variables (never stored in code). LinkedIn stays read-only for safety.</p>
+          <button class="btn btn-outline btn-sm" id="recheckConnBtn">Re-check Connections</button>
         </div>
+        <div class="conn-grid" id="connectionsPanel"></div>
         <div class="account-grid" id="accountGrid"></div>
       </section>
 
@@ -164,7 +166,7 @@
       <button class="mnav-btn active" data-tab="brief"><span>◎</span><small>Brief</small></button>
       <button class="mnav-btn" data-tab="posts"><span>✎</span><small>Queue</small><span class="mnav-badge" id="mbadgePosts">0</span></button>
       <button class="mnav-btn" data-tab="comments"><span>💬</span><small>Replies</small></button>
-      <button class="mnav-btn" data-tab="accounts"><span>⬡</span><small>Accounts</small></button>
+      <button class="mnav-btn" data-tab="accounts"><span>⬡</span><small>Connect</small></button>
       <button class="mnav-btn" data-tab="seo"><span>▲</span><small>SEO</small></button>
     </nav>
   </div>
@@ -295,6 +297,27 @@
       <div class="modal-foot">
         <button class="btn btn-ghost" data-close="posterModal">Close</button>
         <button class="btn btn-primary" id="posterModalDownloadBtn">Download PNG</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Owner PIN (for Vercel cloud approvals) -->
+  <div class="modal-backdrop" id="pinModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Enter Owner PIN</h3>
+        <button class="icon-close" data-close="pinModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted small">Your PIN verifies that only you can approve, hold, or request changes on mobile. It is kept in this tab's session only and sent directly to Vercel.</p>
+        <label class="field">
+          <span>Owner PIN (OWNER_PIN)</span>
+          <input type="password" id="ownerPinInput" placeholder="Enter your PIN" autocomplete="current-password" />
+        </label>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" data-close="pinModal">Cancel</button>
+        <button class="btn btn-primary" id="confirmPinBtn">Unlock &amp; Save Decision</button>
       </div>
     </div>
   </div>

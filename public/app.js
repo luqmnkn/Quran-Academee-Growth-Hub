@@ -1,4 +1,6 @@
 let STATE = null;
+let CONNECTIONS = null;
+let pendingPinAction = null;
 let currentTab = 'brief';
 let filterPlat = 'all';
 let filterStatus = 'all';
@@ -13,7 +15,7 @@ const TAB_TITLES = {
   brief: ['Daily Brief', 'Review staged posts, posters, and growth tasks before anything goes out'],
   posts: ['Posts Queue', 'Approve, hold, or request changes per post before publishing'],
   comments: ['Comments & Replies', 'Track incoming comments and send warm replies'],
-  accounts: ['5 Social Accounts', 'Instagram, Facebook, YouTube, TikTok & LinkedIn'],
+  accounts: ['Connections & Accounts', 'GitHub approvals, Metricool hub, and all 5 social accounts'],
   seo: ['SEO Tasks', 'Live tasks and morning brief from seo-employee']
 };
 
@@ -25,6 +27,7 @@ const QUICK_CHANGE_REASONS = [
   'Change scheduled date/time'
 ];
 
+const OWNER_PIN_SESSION_KEY = 'qa_growth_hub_owner_pin';
 const CLOUD_OVERRIDES_KEY = 'qa_growth_hub_cloud_overrides_v2';
 
 function showToast(msg) {
@@ -252,10 +255,68 @@ function applyCloudMutation(url, body) {
   recomputeStats();
 }
 
+function applyGitHubDecisions(decisions) {
+  if (!STATE || !decisions || typeof decisions !== 'object') return;
+  for (const p of STATE.posts || []) {
+    if (p.status === 'published') continue;
+    const rec = decisions[p.id];
+    if (!rec) {
+      p.status = p.held ? 'held' : 'pending';
+      p.approval = { status: p.status, decision: null, note: '', decided_at: null, decided_by: null };
+      continue;
+    }
+    p.status = rec.status;
+    p.held = rec.status === 'held' || rec.status === 'changes_requested';
+    p.approval = {
+      status: rec.status,
+      decision: rec.status,
+      note: rec.note || '',
+      decided_at: rec.decided_at || null,
+      decided_by: rec.decided_by || 'owner'
+    };
+  }
+  recomputeStats();
+}
+
+async function submitVercelDecision({ file, id, decision, note }, pin) {
+  const res = await fetch('/api/decision', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-owner-pin': pin
+    },
+    body: JSON.stringify({ file, id, decision, note, pin })
+  });
+  const data = await res.json();
+  if (res.status === 401) {
+    sessionStorage.removeItem(OWNER_PIN_SESSION_KEY);
+    pendingPinAction = { file, id, decision, note };
+    document.getElementById('ownerPinInput').value = '';
+    document.getElementById('pinModal').classList.add('open');
+    throw new Error('Invalid Owner PIN. Please try again.');
+  }
+  if (!res.ok) throw new Error(data.error || 'Failed to save approval to GitHub');
+  STATE.githubConnected = true;
+  STATE.approvals_updated_at = data.updated_at || new Date().toISOString();
+  applyGitHubDecisions(data.decisions || {});
+  renderAll();
+  return data;
+}
+
 async function apiPost(url, body = {}) {
   if (STATE && STATE.cloudMode) {
     if (url === '/api/sync') {
       throw new Error('Snapshot sync requires the local Growth Hub server (run: node sync-snapshot.mjs)');
+    }
+    if (url === '/api/posts/decision' && STATE.githubConnected) {
+      const savedPin = sessionStorage.getItem(OWNER_PIN_SESSION_KEY);
+      if (!savedPin) {
+        pendingPinAction = body;
+        document.getElementById('ownerPinInput').value = '';
+        document.getElementById('pinModal').classList.add('open');
+        return { ok: false, waitingForPin: true };
+      }
+      return submitVercelDecision(body, savedPin);
     }
     applyCloudMutation(url, body);
     renderAll();
@@ -276,6 +337,16 @@ async function apiPost(url, body = {}) {
   return data;
 }
 
+async function loadConnections() {
+  try {
+    const res = await fetch('/api/connections', { cache: 'no-store' });
+    const ct = res.headers.get('content-type') || '';
+    if (res.ok && ct.includes('application/json')) {
+      CONNECTIONS = await res.json();
+    }
+  } catch {}
+}
+
 async function loadState() {
   try {
     const res = await fetch('/api/state', { cache: 'no-store' });
@@ -283,12 +354,32 @@ async function loadState() {
     if (!res.ok || !ct.includes('application/json')) throw new Error('no-api');
     STATE = await res.json();
     STATE.cloudMode = false;
+    STATE.githubConnected = false;
   } catch {
     const res = await fetch('/data-snapshot.json', { cache: 'no-store' });
     STATE = await res.json();
     STATE.cloudMode = true;
-    loadCloudOverrides();
+    STATE.githubConnected = false;
+    try {
+      const appRes = await fetch('/api/approvals', { cache: 'no-store' });
+      const ct = appRes.headers.get('content-type') || '';
+      if (appRes.ok && ct.includes('application/json')) {
+        const appData = await appRes.json();
+        if (appData.configured) {
+          STATE.githubConnected = true;
+          STATE.approvals_updated_at = appData.updated_at || STATE.approvals_updated_at;
+          applyGitHubDecisions(appData.decisions || {});
+        } else {
+          loadCloudOverrides();
+        }
+      } else {
+        loadCloudOverrides();
+      }
+    } catch {
+      loadCloudOverrides();
+    }
   }
+  await loadConnections();
   renderAll();
 }
 
@@ -318,13 +409,21 @@ function renderAll() {
   const syncBtn = document.getElementById('syncBtn');
   const topSyncBtn = document.getElementById('topSyncBtn');
 
-  if (STATE.cloudMode) {
+  if (STATE.cloudMode && STATE.githubConnected) {
+    modePill.className = 'pill pill-emerald';
+    modePill.textContent = 'Vercel Live (GitHub Connected)';
+    sidebarMode.textContent = 'Vercel Live (GitHub Connected)';
+    sidebarSync.textContent = `Approvals: ${formatDateTimeShort(STATE.approvals_updated_at || STATE.synced_at)}`;
+    syncBtn.disabled = true;
+    syncBtn.title = 'Run npm run sync locally to push new posters & drafts to GitHub';
+    topSyncBtn.style.display = 'none';
+  } else if (STATE.cloudMode) {
     modePill.className = 'pill pill-gold';
     modePill.textContent = 'Snapshot Preview (Browser-Saved)';
     sidebarMode.textContent = 'Snapshot Preview';
     sidebarSync.textContent = `Snapshot: ${formatDateTimeShort(STATE.synced_at || STATE.snapshot_synced_at)}`;
     syncBtn.disabled = true;
-    syncBtn.title = 'Run node sync-snapshot.mjs locally to update public/data-snapshot.json';
+    syncBtn.title = 'Add GITHUB_TOKEN & OWNER_PIN in Vercel to persist approvals to GitHub';
     topSyncBtn.style.display = 'none';
   } else {
     modePill.className = 'pill pill-emerald';
@@ -346,7 +445,9 @@ function renderAll() {
 function renderGuardrailBanners() {
   const rs = STATE.releaseStatus || {};
   const modeNote = STATE.cloudMode
-    ? 'Preview mode: approvals saved in this browser only until persisted on the local server.'
+    ? (STATE.githubConnected
+        ? 'Cloud persistence active: Approve/Hold/Request Changes commit directly to GitHub state/approvals.json (protected by OWNER_PIN).'
+        : 'Preview mode: add GITHUB_TOKEN and OWNER_PIN in Vercel Environment Variables (Connections tab) to persist approvals to GitHub.')
     : 'Local persistence active: Approve/Hold/Request Changes write directly to state/approvals.json and queue/*.md.';
   const html = `
     <div>
@@ -831,23 +932,84 @@ function renderComments() {
   `).join('');
 }
 
+function renderConnectionsPanel() {
+  const panel = document.getElementById('connectionsPanel');
+  if (!panel) return;
+  const conn = CONNECTIONS;
+  if (!conn) {
+    panel.innerHTML = `
+      <div class="conn-card">
+        <div class="card-head">
+          <h3>Cloud Approvals &amp; Connectors</h3>
+          <span class="pill pill-neutral">Checking...</span>
+        </div>
+        <div class="muted small">Open SETUP-CONNECTIONS.md in C:\\AgentOps\\dashboard for the step-by-step Vercel Environment Variable guide.</div>
+      </div>
+    `;
+    return;
+  }
+
+  const renderCard = (block, extra) => `
+    <div class="conn-card">
+      <div class="card-head">
+        <h3>${escapeHtml(block.label)}</h3>
+        <span class="pill ${block.configured ? 'pill-emerald' : 'pill-gold'}">${block.configured ? 'Connected' : 'Setup Needed'}</span>
+      </div>
+      <div class="env-list">
+        ${(block.vars || []).map(v => `
+          <div class="env-row">
+            <div>
+              <div class="env-name">${escapeHtml(v.name)}</div>
+              <div class="muted small">${escapeHtml(v.purpose)}</div>
+            </div>
+            <span class="pill ${v.present ? 'pill-emerald' : 'pill-danger'}">${v.present ? 'Set' : 'Missing'}</span>
+          </div>
+        `).join('')}
+      </div>
+      <div class="muted small">${extra}</div>
+    </div>
+  `;
+
+  panel.innerHTML =
+    renderCard(
+      conn.cloud_approvals,
+      'Set these in Vercel Settings -> Environment Variables, then redeploy. Mobile approvals will commit directly to state/approvals.json.'
+    ) +
+    renderCard(
+      conn.publisher_hub,
+      'Recommended: connect Instagram, Facebook, TikTok, and YouTube inside Metricool once, then add these env var names in Vercel.'
+    );
+}
+
 function renderAccounts() {
+  renderConnectionsPanel();
   const el = document.getElementById('accountGrid');
+  const platConn = (CONNECTIONS && CONNECTIONS.platforms) || {};
   el.innerHTML = (STATE.channels || []).map(ch => {
     const platPosts = (STATE.posts || []).filter(p => p.platform === ch.id);
     const pendingCount = platPosts.filter(p => p.status === 'pending').length;
     const approvedCount = platPosts.filter(p => p.status === 'approved').length;
     const isReadOnly = ch.read_only === 'always';
+    const pc = platConn[ch.id] || null;
+    const connBadge = isReadOnly
+      ? '<span class="pill pill-gold">Read-Only</span>'
+      : pc && pc.connected
+        ? `<span class="pill pill-emerald">${escapeHtml(pc.mode)}</span>`
+        : '<span class="pill pill-danger">Not Connected</span>';
     return `
       <div class="account-card">
         <div class="card-head">
           <h3>${escapeHtml(ch.name)}</h3>
-          <span class="pill ${isReadOnly ? 'pill-gold' : 'pill-emerald'}">${isReadOnly ? 'Read-Only' : 'Active'}</span>
+          ${connBadge}
         </div>
         <div class="account-meta">
           <div><strong>Default Time:</strong> ${escapeHtml(ch.default_time || 'n/a')}</div>
           <div><strong>Allow List:</strong> ${ch.allow_list.length ? escapeHtml(ch.allow_list.join(', ')) : 'Empty (Draft-Only Queue Mode)'}</div>
           <div><strong>Queue:</strong> ${platPosts.length} total (${pendingCount} pending, ${approvedCount} approved)</div>
+          ${(!isReadOnly && pc && pc.env_names && pc.env_names.length)
+            ? `<div><strong>Direct Env Vars:</strong> ${escapeHtml(pc.env_names.join(', '))}</div>`
+            : ''
+          }
         </div>
         <div class="action-row">
           <a class="btn btn-primary btn-sm" href="${escapeHtml(ch.profile_url)}" target="_blank" rel="noopener">Open Profile</a>
@@ -903,12 +1065,14 @@ async function handleDecision(id, decision, note = '') {
   if (!p) return;
   try {
     changeRequestPostId = null;
-    await apiPost('/api/posts/decision', { file: p.file, id: p.id, decision, note });
+    const res = await apiPost('/api/posts/decision', { file: p.file, id: p.id, decision, note });
+    if (res && res.waitingForPin) return;
+    const suffix = STATE && STATE.cloudMode && STATE.githubConnected ? ' (saved to GitHub)' : '';
     const msgMap = {
-      approved: `${p.id} approved by owner`,
-      held: `${p.id} put on hold`,
-      changes_requested: `Change request saved and ${p.id} held`,
-      pending: `${p.id} reset to pending review`
+      approved: `${p.id} approved by owner${suffix}`,
+      held: `${p.id} put on hold${suffix}`,
+      changes_requested: `Change request saved and ${p.id} held${suffix}`,
+      pending: `${p.id} reset to pending review${suffix}`
     };
     showToast(msgMap[decision] || 'Updated');
   } catch (e) {
@@ -1173,6 +1337,28 @@ async function handleSyncClick() {
 
 document.getElementById('syncBtn').addEventListener('click', handleSyncClick);
 document.getElementById('topSyncBtn').addEventListener('click', handleSyncClick);
+
+document.getElementById('confirmPinBtn').addEventListener('click', async () => {
+  const pin = document.getElementById('ownerPinInput').value.trim();
+  if (!pin) return showToast('Enter your Owner PIN');
+  const action = pendingPinAction;
+  pendingPinAction = null;
+  document.getElementById('pinModal').classList.remove('open');
+  if (!action) return;
+  try {
+    sessionStorage.setItem(OWNER_PIN_SESSION_KEY, pin);
+    await submitVercelDecision(action, pin);
+    showToast(`${action.id} saved to GitHub (${action.decision})`);
+  } catch (e) {
+    showToast(e.message);
+  }
+});
+
+document.getElementById('recheckConnBtn').addEventListener('click', async () => {
+  await loadConnections();
+  renderAccounts();
+  showToast('Connections re-checked');
+});
 
 document.getElementById('refreshBtn').addEventListener('click', async () => {
   await loadState();

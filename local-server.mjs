@@ -16,6 +16,7 @@ import {
   updateSeoCard,
   syncSnapshot
 } from './lib/hub-store.mjs';
+import { buildConnectionsReport } from './api/connections.js';
 
 function parseBody(req) {
   return new Promise((resolve, reject) => {
@@ -60,6 +61,10 @@ const server = http.createServer(async (req, res) => {
   try {
     if (req.method === 'GET' && url.pathname === '/api/state') {
       return sendJson(res, 200, getOverviewPayload());
+    }
+
+    if (req.method === 'GET' && url.pathname === '/api/connections') {
+      return sendJson(res, 200, buildConnectionsReport());
     }
 
     if (req.method === 'POST' && url.pathname === '/api/sync') {
