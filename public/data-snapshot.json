@@ -1,7 +1,7 @@
 {
   "today": "2026-12-29",
-  "generated_at": "2026-12-29T18:21:58.153Z",
-  "snapshot_synced_at": "2026-12-29T18:21:58.102Z",
+  "generated_at": "2026-12-29T18:25:42.385Z",
+  "snapshot_synced_at": "2026-12-29T18:25:42.298Z",
   "approvals_updated_at": "2026-12-29T18:05:27.752Z",
   "lanUrls": [
     "http://192.168.100.60:3456"
@@ -24,10 +24,10 @@
   "stats": {
     "totalDrafts": 35,
     "pendingApproval": 34,
-    "readyToPost": 1,
+    "readyToPost": 0,
     "heldPosts": 0,
     "changesRequested": 0,
-    "publishedPosts": 0,
+    "publishedPosts": 1,
     "withPoster": 3,
     "pendingComments": 0,
     "answeredComments": 0,
@@ -145,11 +145,11 @@
       "characters_note": "481 of 1000 (1 link, no hashtags)",
       "characters": 481,
       "held": false,
-      "status": "approved",
-      "ledgerStatus": "drafted",
-      "permalink": null,
+      "status": "published",
+      "ledgerStatus": "published",
+      "permalink": "https://app.metricool.com/planner/calendar?blogId=9099285&openWithPostUuid=-5942174331280340237",
       "approval": {
-        "status": "approved",
+        "status": "published",
         "decision": "approved",
         "note": "",
         "decided_at": "2026-12-29T18:05:27.752Z",
@@ -2033,5 +2033,5 @@
       "notes": "supervised intake test run by hand; frameworks receipt, contrarian-note, question; all 3 passed copy-check and voice-check; pillar cursor p-1"
     }
   ],
-  "synced_at": "2026-12-29T18:21:58.102Z"
+  "synced_at": "2026-12-29T18:25:42.298Z"
 }
