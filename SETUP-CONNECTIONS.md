@@ -1,76 +1,45 @@
-# Growth Hub Connections & Mobile Approval Setup
+# Direct Social Media Publishing Setup (No Metricool Needed)
 
-This guide connects your Vercel mobile dashboard to GitHub (for persistent approvals) and prepares your social media publisher connections without storing any API keys or passwords in code.
+This Growth Hub now includes built-in direct publishing APIs (`api/publish.js` + `lib/publishers.mjs`) so you can approve and publish straight from Vercel or your PC without Metricool.
 
----
-
-## 1. Enable Mobile Approvals (Vercel -> GitHub)
-
-When you tap **Approve**, **Hold**, or **Request Changes** on your phone (Vercel), `/api/decision` verifies your **Owner PIN** and commits `state/approvals.json` straight to `luqmnkn/Quran-Academee-Growth-Hub`.
-
-### Step A: Create a fine-grained GitHub token
-1. Open GitHub -> **Settings** -> **Developer settings** -> **Personal access tokens** -> **Fine-grained tokens**.
-2. Click **Generate new token**.
-3. Under **Repository access**, select **Only select repositories** -> `luqmnkn/Quran-Academee-Growth-Hub`.
-4. Under **Repository permissions**, set **Contents** to **Read and write**.
-5. Generate and copy the token (never commit it to git).
-
-### Step B: Add Environment Variables in Vercel
-1. Open your **Vercel Project** -> **Settings** -> **Environment Variables**.
-2. Add these variables (for Production & Preview):
-   - `GITHUB_TOKEN` = the fine-grained token from Step A
-   - `OWNER_PIN` = a private PIN you choose (e.g. 6 to 8 digits/chars) for approving posts on mobile
-   - `GITHUB_REPO` = `luqmnkn/Quran-Academee-Growth-Hub` (optional; this is the default)
-   - `GITHUB_BRANCH` = `main` (optional; this is the default)
-3. Trigger a **Redeploy** in Vercel so the serverless API routes pick up the new environment variables.
-
-Once set, opening the Growth Hub on mobile shows **`Vercel Live (GitHub Connected)`**.
+All keys stay strictly in **Vercel -> Settings -> Environment Variables** (never in code or GitHub).
 
 ---
 
-## 2. Connect Your Social Media Platforms
-
-All social media tokens stay inside **Vercel Environment Variables** (or your local `.env`), never inside code.
-
-### Recommended: Metricool (1 connection for 4 platforms)
-Connect Instagram, Facebook, TikTok, and YouTube inside Metricool, then add these environment variable names in Vercel:
-- `METRICOOL_API_TOKEN`
-- `METRICOOL_BLOG_ID`
-- `METRICOOL_USER_ID` (optional)
-
-### Alternative: Direct Platform APIs
-- **Instagram / Facebook:** `META_ACCESS_TOKEN`, `INSTAGRAM_BUSINESS_ACCOUNT_ID`, `FACEBOOK_PAGE_ID`
-- **YouTube:** `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`
-- **TikTok:** `TIKTOK_ACCESS_TOKEN`
-- **LinkedIn:** Stays **Read-Only / Manual** for account safety.
+## 1. Already Set (Cloud Approvals)
+- `GITHUB_TOKEN` (fine-grained token, Contents: Read & Write on `luqmnkn/Quran-Academee-Growth-Hub`)
+- `OWNER_PIN` (protects Approve, Hold, Request Changes, and Publish Now)
 
 ---
 
-## 3. Sync Mobile Approvals Back to Your PC
+## 2. Direct Keys Needed Per Platform
 
-Whenever you want your PC (`C:\AgentOps\social-media-employee\queue\*.md`) to pull decisions made on Vercel/mobile:
+### Instagram & Facebook (Meta Graph API v21.0)
+Create a Meta App at `https://developers.facebook.com`, attach your Facebook Page and linked Instagram Business account (`@quranacademee1`), and generate a long-lived Page Access Token with `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `instagram_basic`, and `instagram_content_publish`.
 
-```powershell
-cd C:\AgentOps\dashboard
-npm run sync-approvals
-```
+Add in Vercel Environment Variables:
+- `META_ACCESS_TOKEN`
+- `FACEBOOK_PAGE_ID` (`102887065709034` from your Metricool brand details)
+- `INSTAGRAM_BUSINESS_ACCOUNT_ID` (numeric IG Business Account ID for `@quranacademee1`)
 
-You can also schedule `node C:\AgentOps\dashboard\scripts\sync-approvals.mjs` in **Windows Task Scheduler** (every 2 to 5 minutes) so mobile approvals automatically update your local queue hold boxes.
+### TikTok (Content Posting API v2)
+Create an app at `https://developers.tiktok.com` with Content Posting API (`video.publish` / `video.upload`), authorize `@quranacademee`, and add:
+- `TIKTOK_ACCESS_TOKEN`
 
-To push newly drafted posts and posters from your PC back up to Vercel:
+### YouTube (Data API v3 - Videos / Shorts)
+Create OAuth credentials in Google Cloud Console (`https://console.cloud.google.com`) with YouTube Data API v3 enabled, then add:
+- `GOOGLE_OAUTH_CLIENT_ID`
+- `GOOGLE_OAUTH_CLIENT_SECRET`
+- `YOUTUBE_REFRESH_TOKEN`
 
-```powershell
-cd C:\AgentOps\dashboard
-npm run sync
-git add public/data-snapshot.json public/artwork/
-git commit -m "Sync latest social queue snapshot"
-git push origin main
-```
+*(Note: YouTube requires an MP4/MOV video file URL for uploads; static image posts are for Instagram/Facebook/TikTok.)*
+
+### LinkedIn
+Stays **Read-Only / Manual** for account safety.
 
 ---
 
-## 4. Safety Note on Live Auto-Publishing
-
-Approving a post marks it **Owner Approved** in `state/approvals.json` and clears `- [ ] hold this one` in `queue/*.md`. Actual live auto-publishing only activates when:
-1. A publishing connector (such as Metricool) is connected, and
-2. You add the destination names you want released under `publish_allow_list` in `C:\AgentOps\social-media-employee\plan\channels.md`.
+## 3. After Adding Any Keys in Vercel
+1. Go to **Deployments** -> **Redeploy** so the serverless APIs pick up the new Environment Variables.
+2. Open the **Connections** tab inside Growth Hub to verify the status changes to **`Direct Meta API`** / **`Connected`**.
+3. On any **Owner Approved** post, tap **Publish Now** to post directly with no Metricool needed.

@@ -303,6 +303,54 @@ async function submitVercelDecision({ file, id, decision, note }, pin) {
   return data;
 }
 
+async function submitDirectPublish(post, pin) {
+  const res = await fetch('/api/publish', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      ...(pin ? { 'x-owner-pin': pin } : {})
+    },
+    body: JSON.stringify({
+      id: post.id,
+      platform: post.platform,
+      destination: post.destination,
+      caption: post.body,
+      image: post.image,
+      pin
+    })
+  });
+  const data = await res.json();
+  if (res.status === 401) {
+    sessionStorage.removeItem(OWNER_PIN_SESSION_KEY);
+    pendingPinAction = { kind: 'publish', post };
+    document.getElementById('ownerPinInput').value = '';
+    document.getElementById('pinModal').classList.add('open');
+    throw new Error('Invalid Owner PIN. Please try again.');
+  }
+  if (!res.ok) throw new Error(data.error || 'Direct publish failed');
+  if (data.state) {
+    STATE = data.state;
+    STATE.cloudMode = false;
+  } else {
+    post.status = 'published';
+    post.permalink = (data.record && data.record.permalink) || null;
+    recomputeStats();
+  }
+  renderAll();
+  return data;
+}
+
+function applyPublishedRecords(records) {
+  if (!STATE || !records || typeof records !== 'object') return;
+  for (const p of STATE.posts || []) {
+    const rec = records[p.id];
+    if (!rec) continue;
+    p.status = 'published';
+    if (rec.permalink) p.permalink = rec.permalink;
+  }
+  recomputeStats();
+}
+
 async function apiPost(url, body = {}) {
   if (STATE && STATE.cloudMode) {
     if (url === '/api/sync') {
@@ -378,6 +426,14 @@ async function loadState() {
     } catch {
       loadCloudOverrides();
     }
+    try {
+      const pubRes = await fetch('/api/published', { cache: 'no-store' });
+      const pubCt = pubRes.headers.get('content-type') || '';
+      if (pubRes.ok && pubCt.includes('application/json')) {
+        const pubData = await pubRes.json();
+        if (pubData && pubData.posts) applyPublishedRecords(pubData.posts);
+      }
+    } catch {}
   }
   await loadConnections();
   renderAll();
@@ -850,6 +906,10 @@ function renderPosts() {
                    }
 
                    <div class="action-row">
+                     ${p.status === 'approved' && p.platform !== 'linkedin'
+                       ? `<button class="btn btn-primary btn-sm" data-action="publish-direct" data-id="${escapeHtml(p.id)}" title="Publish directly via platform API (no Metricool needed)">Publish Now</button>`
+                       : ''
+                     }
                      <button class="btn btn-outline btn-sm" data-action="copy-post" data-id="${escapeHtml(p.id)}">Copy Caption</button>
                      ${p.reel_script ? `<button class="btn btn-outline btn-sm" data-action="copy-script" data-id="${escapeHtml(p.id)}">Copy Script</button>` : ''}
                      ${p.status !== 'published' ? `<button class="btn btn-outline btn-sm" data-action="start-edit" data-id="${escapeHtml(p.id)}">Edit</button>` : ''}
@@ -973,11 +1033,23 @@ function renderConnectionsPanel() {
   panel.innerHTML =
     renderCard(
       conn.cloud_approvals,
-      'Set these in Vercel Settings -> Environment Variables, then redeploy. Mobile approvals will commit directly to state/approvals.json.'
+      'Set these in Vercel Settings -> Environment Variables, then redeploy. Mobile approvals and direct publish receipts commit to GitHub.'
     ) +
+    (conn.direct_meta
+      ? renderCard(
+          conn.direct_meta,
+          'Direct Meta Graph API v21.0 publishing for Instagram and Facebook with no Metricool needed.'
+        )
+      : '') +
+    (conn.direct_video
+      ? renderCard(
+          conn.direct_video,
+          'Direct TikTok Content Posting API v2 and YouTube Data API v3 (YouTube requires an MP4/MOV video).'
+        )
+      : '') +
     renderCard(
       conn.publisher_hub,
-      'Recommended: connect Instagram, Facebook, TikTok, and YouTube inside Metricool once, then add these env var names in Vercel.'
+      'Optional backup only. Leave empty if you are publishing directly through the Meta/TikTok/YouTube APIs above.'
     );
 }
 
@@ -1200,6 +1272,31 @@ document.addEventListener('click', async (ev) => {
     } catch (e) {
       showToast(e.message);
     }
+  } else if (action === 'publish-direct') {
+    const p = (STATE.posts || []).find(x => x.id === id);
+    if (!p) return;
+    if (STATE.cloudMode) {
+      const savedPin = sessionStorage.getItem(OWNER_PIN_SESSION_KEY);
+      if (!savedPin) {
+        pendingPinAction = { kind: 'publish', post: p };
+        document.getElementById('ownerPinInput').value = '';
+        document.getElementById('pinModal').classList.add('open');
+        return;
+      }
+      try {
+        await submitDirectPublish(p, savedPin);
+        showToast(`${p.id} published directly to ${p.platform}!`);
+      } catch (e) {
+        showToast(e.message);
+      }
+    } else {
+      try {
+        await submitDirectPublish(p, '');
+        showToast(`${p.id} published directly to ${p.platform}!`);
+      } catch (e) {
+        showToast(e.message);
+      }
+    }
   } else if (action === 'open-publish') {
     publishTarget = (STATE.posts || []).find(x => x.id === id);
     document.getElementById('pubPermalink').value = '';
@@ -1347,8 +1444,13 @@ document.getElementById('confirmPinBtn').addEventListener('click', async () => {
   if (!action) return;
   try {
     sessionStorage.setItem(OWNER_PIN_SESSION_KEY, pin);
-    await submitVercelDecision(action, pin);
-    showToast(`${action.id} saved to GitHub (${action.decision})`);
+    if (action.kind === 'publish') {
+      await submitDirectPublish(action.post, pin);
+      showToast(`${action.post.id} published directly to ${action.post.platform}!`);
+    } else {
+      await submitVercelDecision(action, pin);
+      showToast(`${action.id} saved to GitHub (${action.decision})`);
+    }
   } catch (e) {
     showToast(e.message);
   }

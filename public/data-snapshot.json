@@ -1,8 +1,8 @@
 {
-  "today": "2026-12-29",
-  "generated_at": "2026-12-29T18:25:42.385Z",
-  "snapshot_synced_at": "2026-12-29T18:25:42.298Z",
-  "approvals_updated_at": "2026-12-29T18:05:27.752Z",
+  "today": "2026-12-30",
+  "generated_at": "2026-12-29T20:05:59.859Z",
+  "snapshot_synced_at": "2026-12-29T20:05:59.732Z",
+  "approvals_updated_at": "2026-12-29T18:21:44.895Z",
   "lanUrls": [
     "http://192.168.100.60:3456"
   ],
@@ -23,8 +23,8 @@
   },
   "stats": {
     "totalDrafts": 35,
-    "pendingApproval": 34,
-    "readyToPost": 0,
+    "pendingApproval": 32,
+    "readyToPost": 2,
     "heldPosts": 0,
     "changesRequested": 0,
     "publishedPosts": 1,
@@ -152,7 +152,7 @@
         "status": "published",
         "decision": "approved",
         "note": "",
-        "decided_at": "2026-12-29T18:05:27.752Z",
+        "decided_at": "2026-12-29T18:21:40.060Z",
         "decided_by": "owner-mobile-vercel"
       },
       "body": "We added direct trial paths across our reading pages so families reach a live teacher.\n\nParents in the US, UK, and Canada often browse free Surah pages for weeks before booking.\n\nEach reading page now pairs self-study with a 3-Day Free Trial before any monthly plan.\n\nYour family can test Certified Male and Female Quran teachers from the comfort of home.\n\nBook your family trial spot today and see how your child responds in live Tajweed.\n\nhttps://www.quranacademee.com/free-trial"
@@ -1160,15 +1160,15 @@
       "characters_note": "495 of 1000 (house cap, no hashtags)",
       "characters": 541,
       "held": false,
-      "status": "pending",
+      "status": "approved",
       "ledgerStatus": "drafted",
       "permalink": null,
       "approval": {
-        "status": "pending",
-        "decision": null,
+        "status": "approved",
+        "decision": "approved",
         "note": "",
-        "decided_at": null,
-        "decided_by": null
+        "decided_at": "2026-12-29T18:21:44.895Z",
+        "decided_by": "owner-mobile-vercel"
       },
       "body": "Muslim parents in the UK, US, and Canada often tell us the same worry about online Quran classes.\n\nChildren read fast, while nobody slows down to correct Makharij and Tajweed live.\n\nAt Quran Academee, every class sits under the supervision of Sheikh Jawwad Moosa, Graduate, Islamic University of Madinah.\n\nWe teach live individual classes from Alqaida to Tajweed, Hifz, and Islamic Essentials, with certified Male and Female Quran teachers.\n\nPrograms starting from $35/month with a 3-Day Free Trial.\n\nhttps://www.quranacademee.com/free-trial"
     },
@@ -1195,15 +1195,15 @@
       "characters_note": "560 of 1000 (house cap, no hashtags)",
       "characters": 605,
       "held": false,
-      "status": "pending",
+      "status": "approved",
       "ledgerStatus": "drafted",
       "permalink": null,
       "approval": {
-        "status": "pending",
-        "decision": null,
+        "status": "approved",
+        "decision": "approved",
         "note": "",
-        "decided_at": null,
-        "decided_by": null
+        "decided_at": "2026-12-29T18:21:35.044Z",
+        "decided_by": "owner-mobile-vercel"
       },
       "body": "Most online Hifz classes rush new pages and leave revision as an afterthought.\n\nWe built our live Hifz and Hifz Revision Partner classes around the opposite order for families in the UK, US, and Canada.\n\nIn every session, a certified teacher listens to revision first, fixes Tajweed slips live, and keeps old Surahs firm before adding more.\n\nEvery course is under the supervision of Sheikh Jawwad Moosa, Graduate, Islamic University of Madinah.\n\nFamilies get 15% OFF when enrolling 2 or more children, with Programs starting from $35/month and a 3-Day Free Trial.\n\nhttps://www.quranacademee.com/free-trial"
     },
@@ -2033,5 +2033,5 @@
       "notes": "supervised intake test run by hand; frameworks receipt, contrarian-note, question; all 3 passed copy-check and voice-check; pillar cursor p-1"
     }
   ],
-  "synced_at": "2026-12-29T18:25:42.298Z"
+  "synced_at": "2026-12-29T20:05:59.732Z"
 }

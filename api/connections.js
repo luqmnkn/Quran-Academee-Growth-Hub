@@ -1,9 +1,14 @@
-function hasEnv(name) {
-  return Boolean(process.env[name] && String(process.env[name]).trim().length > 0);
-}
+import { hasEnv } from '../lib/publishers.mjs';
 
 export function buildConnectionsReport() {
   const cloudApprovalsReady = hasEnv('GITHUB_TOKEN') && hasEnv('OWNER_PIN');
+  const igReady = hasEnv('META_ACCESS_TOKEN') && hasEnv('INSTAGRAM_BUSINESS_ACCOUNT_ID');
+  const fbReady = hasEnv('META_ACCESS_TOKEN') && hasEnv('FACEBOOK_PAGE_ID');
+  const ytReady =
+    hasEnv('GOOGLE_OAUTH_CLIENT_ID') &&
+    hasEnv('GOOGLE_OAUTH_CLIENT_SECRET') &&
+    hasEnv('YOUTUBE_REFRESH_TOKEN');
+  const ttReady = hasEnv('TIKTOK_ACCESS_TOKEN');
   const metricoolReady = hasEnv('METRICOOL_API_TOKEN') && hasEnv('METRICOOL_BLOG_ID');
 
   return {
@@ -12,39 +17,57 @@ export function buildConnectionsReport() {
       label: 'GitHub + Vercel Cloud Approvals',
       configured: cloudApprovalsReady,
       vars: [
-        { name: 'GITHUB_TOKEN', present: hasEnv('GITHUB_TOKEN'), purpose: 'Lets Vercel commit state/approvals.json to GitHub' },
-        { name: 'OWNER_PIN', present: hasEnv('OWNER_PIN'), purpose: 'Protects Approve / Hold / Request Changes on mobile' },
+        { name: 'GITHUB_TOKEN', present: hasEnv('GITHUB_TOKEN'), purpose: 'Commits state/approvals.json & state/published.json to GitHub' },
+        { name: 'OWNER_PIN', present: hasEnv('OWNER_PIN'), purpose: 'Protects Approve, Hold, and Direct Publish buttons on mobile' },
         { name: 'GITHUB_REPO', present: hasEnv('GITHUB_REPO'), purpose: 'Optional (defaults to luqmnkn/Quran-Academee-Growth-Hub)' }
       ]
     },
+    direct_meta: {
+      label: 'Direct Instagram & Facebook (No Metricool Needed)',
+      configured: igReady || fbReady,
+      vars: [
+        { name: 'META_ACCESS_TOKEN', present: hasEnv('META_ACCESS_TOKEN'), purpose: 'Meta Page/IG token with pages_manage_posts & instagram_content_publish' },
+        { name: 'INSTAGRAM_BUSINESS_ACCOUNT_ID', present: hasEnv('INSTAGRAM_BUSINESS_ACCOUNT_ID'), purpose: 'Numeric IG Business Account ID for @quranacademee1' },
+        { name: 'FACEBOOK_PAGE_ID', present: hasEnv('FACEBOOK_PAGE_ID'), purpose: 'Numeric Facebook Page ID for Quran Academee' }
+      ]
+    },
+    direct_video: {
+      label: 'Direct YouTube & TikTok (No Metricool Needed)',
+      configured: ytReady || ttReady,
+      vars: [
+        { name: 'TIKTOK_ACCESS_TOKEN', present: hasEnv('TIKTOK_ACCESS_TOKEN'), purpose: 'TikTok Content Posting API v2 token' },
+        { name: 'GOOGLE_OAUTH_CLIENT_ID', present: hasEnv('GOOGLE_OAUTH_CLIENT_ID'), purpose: 'Google Cloud OAuth Client ID for YouTube Data API v3' },
+        { name: 'GOOGLE_OAUTH_CLIENT_SECRET', present: hasEnv('GOOGLE_OAUTH_CLIENT_SECRET'), purpose: 'Google Cloud OAuth Client Secret' },
+        { name: 'YOUTUBE_REFRESH_TOKEN', present: hasEnv('YOUTUBE_REFRESH_TOKEN'), purpose: 'YouTube channel OAuth refresh token (for Shorts/videos)' }
+      ]
+    },
     publisher_hub: {
-      label: 'Metricool Unified Scheduler (Recommended)',
+      label: 'Optional Backup: Metricool',
       configured: metricoolReady,
       vars: [
-        { name: 'METRICOOL_API_TOKEN', present: hasEnv('METRICOOL_API_TOKEN'), purpose: 'Connects Instagram, Facebook, TikTok, and YouTube' },
-        { name: 'METRICOOL_BLOG_ID', present: hasEnv('METRICOOL_BLOG_ID'), purpose: 'Selects your Quran Academee brand workspace' },
-        { name: 'METRICOOL_USER_ID', present: hasEnv('METRICOOL_USER_ID'), purpose: 'Optional account ID for Metricool API calls' }
+        { name: 'METRICOOL_API_TOKEN', present: hasEnv('METRICOOL_API_TOKEN'), purpose: 'Optional backup if you ever want Metricool scheduling' },
+        { name: 'METRICOOL_BLOG_ID', present: hasEnv('METRICOOL_BLOG_ID'), purpose: 'Optional Metricool brand ID' }
       ]
     },
     platforms: {
       instagram: {
-        connected: metricoolReady || (hasEnv('META_ACCESS_TOKEN') && hasEnv('INSTAGRAM_BUSINESS_ACCOUNT_ID')),
-        mode: metricoolReady ? 'Via Metricool' : (hasEnv('META_ACCESS_TOKEN') && hasEnv('INSTAGRAM_BUSINESS_ACCOUNT_ID') ? 'Direct Meta API' : 'Not Connected'),
+        connected: igReady,
+        mode: igReady ? 'Direct Meta API' : (metricoolReady ? 'Via Metricool Backup' : 'Not Connected'),
         env_names: ['META_ACCESS_TOKEN', 'INSTAGRAM_BUSINESS_ACCOUNT_ID']
       },
       facebook: {
-        connected: metricoolReady || (hasEnv('META_ACCESS_TOKEN') && hasEnv('FACEBOOK_PAGE_ID')),
-        mode: metricoolReady ? 'Via Metricool' : (hasEnv('META_ACCESS_TOKEN') && hasEnv('FACEBOOK_PAGE_ID') ? 'Direct Meta API' : 'Not Connected'),
+        connected: fbReady,
+        mode: fbReady ? 'Direct Meta API' : (metricoolReady ? 'Via Metricool Backup' : 'Not Connected'),
         env_names: ['META_ACCESS_TOKEN', 'FACEBOOK_PAGE_ID']
       },
       youtube: {
-        connected: metricoolReady || hasEnv('GOOGLE_OAUTH_CLIENT_ID'),
-        mode: metricoolReady ? 'Via Metricool' : (hasEnv('GOOGLE_OAUTH_CLIENT_ID') ? 'Direct Google OAuth' : 'Not Connected'),
-        env_names: ['GOOGLE_OAUTH_CLIENT_ID', 'GOOGLE_OAUTH_CLIENT_SECRET']
+        connected: ytReady,
+        mode: ytReady ? 'Direct YouTube API' : (metricoolReady ? 'Via Metricool Backup' : 'Not Connected'),
+        env_names: ['GOOGLE_OAUTH_CLIENT_ID', 'GOOGLE_OAUTH_CLIENT_SECRET', 'YOUTUBE_REFRESH_TOKEN']
       },
       tiktok: {
-        connected: metricoolReady || hasEnv('TIKTOK_ACCESS_TOKEN'),
-        mode: metricoolReady ? 'Via Metricool' : (hasEnv('TIKTOK_ACCESS_TOKEN') ? 'Direct TikTok API' : 'Not Connected'),
+        connected: ttReady,
+        mode: ttReady ? 'Direct TikTok API' : (metricoolReady ? 'Via Metricool Backup' : 'Not Connected'),
         env_names: ['TIKTOK_ACCESS_TOKEN']
       },
       linkedin: {

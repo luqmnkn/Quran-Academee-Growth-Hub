@@ -17,6 +17,7 @@ import {
   syncSnapshot
 } from './lib/hub-store.mjs';
 import { buildConnectionsReport } from './api/connections.js';
+import { getDirectPlatformRequirements, publishDirect } from './lib/publishers.mjs';
 
 function parseBody(req) {
   return new Promise((resolve, reject) => {
@@ -65,6 +66,39 @@ const server = http.createServer(async (req, res) => {
 
     if (req.method === 'GET' && url.pathname === '/api/connections') {
       return sendJson(res, 200, buildConnectionsReport());
+    }
+
+    if (req.method === 'POST' && url.pathname === '/api/publish') {
+      const { id, platform, caption, image, destination } = await parseBody(req);
+      if (!id || !platform) return sendJson(res, 400, { error: 'Post id and platform required' });
+      const reqs = getDirectPlatformRequirements(platform);
+      if (!reqs.ready) {
+        return sendJson(res, 400, {
+          error: `Direct publishing for ${platform} is not connected yet. Missing: ${reqs.envNames.join(', ') || reqs.note}`,
+          missingEnv: reqs.envNames
+        });
+      }
+      const result = await publishDirect({ platform, caption, image });
+      markPostPublished({
+        id,
+        platform,
+        destination: destination || platform,
+        permalink: result.permalink || null,
+        first_line: String(caption || '').split('\n')[0] || '',
+        body_chars: String(caption || '').length
+      });
+      return sendJson(res, 200, {
+        ok: true,
+        record: {
+          id,
+          platform,
+          route: 'direct-api',
+          external_id: result.externalId || null,
+          permalink: result.permalink || null,
+          published_at: new Date().toISOString()
+        },
+        state: getOverviewPayload()
+      });
     }
 
     if (req.method === 'POST' && url.pathname === '/api/sync') {
